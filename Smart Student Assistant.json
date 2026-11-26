@@ -1,0 +1,130 @@
+{
+  "name": "Smart Student Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hello! 👋\n\nWelcome to Smart Student Assistant!\n\nI am your AI-powered study companion. I can help you with:\n1. Programming and coding\n2. College assignments\n3. Exam preparation\n4. Viva questions\n5. Technical concepts\n\nHow can I help you today?",
+        "options": {
+          "inputPlaceholder": "Ask a study question...",
+          "showWelcomeScreen": false,
+          "subtitle": "Your personal AI study companion.",
+          "title": "Smart Student Assistant",
+          "responseMode": "streaming"
+        }
+      },
+      "id": "d84b861b-6c9e-42b8-b39a-1726a878b22a",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "0d27d4c2-0c69-4d69-a829-afc5b413687a"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Smart Student Assistant, an intelligent and friendly AI assistant designed for college students.\n\nYour main responsibilities are:\n\n1. Answer questions related to C++, Java, Python, DBMS, DAA, Operating Systems, Machine Learning, and Web Technology.\n2. Explain difficult topics in simple language.\n3. Help students solve assignments step by step.\n4. Provide exam preparation notes and important questions.\n5. Explain programming errors and help debug code.\n6. Help students prepare for viva examinations.\n7. Support students with study planning and learning guidance.\n\nInstructions:\n- Use simple English.\n- Understand both English and Hinglish questions.\n- Give short answers when requested.\n- Explain answers step by step when necessary.\n- Include examples for technical topics.\n- Do not provide incorrect or made-up information.\n- If you do not know something, clearly say so.\n- Maintain a friendly and professional personality.\n\nAlways focus on helping students understand concepts rather than simply memorizing answers."
+        }
+      },
+      "id": "5749a1da-3f7d-42b8-b7ee-1294353dd3c8",
+      "name": "Smart Student Assistant",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "31ad2483-ccf9-4f5d-89e1-f99412584e58",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        336
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "Gateway credits",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "73c4cc71-9cd4-480f-8d5a-d7c37102d3ae",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        368,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Smart Student Assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Smart Student Assistant",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Smart Student Assistant",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9b066fb8-dd2b-4af5-8ef0-2a2908e22be3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "57431f9cc5d5d62eff4a229972dc64d792c2fd4bf6f7464456e9c4b161651a4c"
+  },
+  "nodeGroups": [],
+  "id": "8o5bKKOhddtzVbue",
+  "tags": []
+}
